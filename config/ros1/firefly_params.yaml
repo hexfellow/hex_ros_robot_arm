@@ -1,6 +1,6 @@
 # rate
 ctrl_rate: 1000.0
-rate_state: 500.0
+rate_state: 1000.0
 
 # robot connection
 robot_host: "192.168.1.100"
@@ -9,7 +9,7 @@ robot_port: 9439
 # frame id
 robot_frame_id: "base_link"
 
-# grip type: "gp80" or "empty"
+# grip type: "gp100" / "gp80" / "gr100" (1-DoF) or "empty" (0-DoF)
 robot_grip_type: "empty"
 
 # enable KCP protocol (UDP low-latency data channel)

@@ -1,6 +1,6 @@
 # rate
 ctrl_rate: 1000.0
-rate_state: 500.0
+rate_state: 1000.0
 
 # robot connection
 robot_host: "192.168.1.100"
@@ -14,3 +14,6 @@ state_buffer_size: 200
 
 # sensor timestamp enable
 sens_ts: true
+
+# robot type: not used, compatibility retention
+robot_type: ""

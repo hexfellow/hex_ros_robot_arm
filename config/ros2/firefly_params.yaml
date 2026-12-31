@@ -1,10 +1,10 @@
-hex_ros_robot_firefly_y6:
+/**/hex_ros_robot_firefly_y6:
   ros__parameters:
     # main loop rate [hz] — equals robot ctrl_rate
     ctrl_rate: 1000.0
 
     # robot state publish rate [hz]
-    rate_state: 500.0
+    rate_state: 1000.0
 
     # robot connection
     robot_host: "192.168.1.100"
@@ -13,7 +13,7 @@ hex_ros_robot_firefly_y6:
     # frame id used in the published state header
     robot_frame_id: "base_link"
 
-    # grip type: "gp80" (1-DoF) or "empty" (0-DoF)
+    # grip type: "gp100" / "gp80" / "gr100" (1-DoF) or "empty" (0-DoF)
     robot_grip_type: "empty"
 
     # enable KCP protocol (UDP low-latency data channel)

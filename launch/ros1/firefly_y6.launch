@@ -11,6 +11,7 @@
     <arg name="robot_host" default="192.168.1.100"/>
     <arg name="robot_port" default="8439"/>
     <arg name="robot_grip_type" default="empty"/>
+    <arg name="rviz" default="false"/>
 
     <!-- robot node -->
     <node name="hex_ros_robot_firefly_y6" pkg="hex_ros_robot_arm" type="robot_firefly_y6.py" output="screen" >
@@ -18,6 +19,7 @@
         <param name="robot_host" value="$(arg robot_host)"/>
         <param name="robot_port" value="$(arg robot_port)"/>
         <param name="robot_grip_type" value="$(arg robot_grip_type)"/>
+        <param name="robot_type" value="Firefly_Y6"/>
     </node>
 
     <!-- test group -->
@@ -25,5 +27,13 @@
         <node name="test_ctrl" pkg="hex_ros_robot_arm" type="test_ctrl.py" output="screen">
             <param name="use_sim_time" value="false"/>
         </node>
+    </group>
+
+    <!-- rviz group -->
+    <group if="$(arg rviz)">
+        <include file="$(find hex_ros_urdf_firefly_y6_h2_40)/launch/ros1/rviz.launch">
+            <arg name="robot_grip_type" value="$(arg robot_grip_type)"/>
+            <arg name="use_sim_time" value="false"/>
+        </include>
     </group>
 </launch>

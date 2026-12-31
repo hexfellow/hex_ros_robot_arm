@@ -52,16 +52,21 @@ class RobotArcherY6:
         self.__data_interface.logi(f"sens_ts: {robot_param['sens_ts']}")
 
         ### robot driver
-        self.__robot = HexRobotArcherY6(HexRobotArcherY6Params(
-            host=robot_param["host"],
-            port=robot_param["port"],
-            ctrl_rate=rate_param["ros"],
-            state_buffer_size=robot_param["state_buffer_size"],
-            sens_ts=robot_param["sens_ts"],
-            grip_type=robot_param["grip_type"],
-            enable_kcp=robot_param["enable_kcp"],
-        ))
-        self.__robot.start()
+        try:
+            self.__robot = HexRobotArcherY6(HexRobotArcherY6Params(
+                host=robot_param["host"],
+                port=robot_param["port"],
+                ctrl_rate=rate_param["ros"],
+                state_buffer_size=robot_param["state_buffer_size"],
+                sens_ts=robot_param["sens_ts"],
+                grip_type=robot_param["grip_type"],
+                enable_kcp=robot_param["enable_kcp"],
+            ))
+            self.__robot.start()
+        except Exception as exc:
+            self.__data_interface.loge(str(exc))
+            self.__data_interface.shutdown()
+            raise KeyboardInterrupt
 
         self.__data_interface.set_joint_names(self.__robot.get_dofs())
 
@@ -226,13 +231,15 @@ class RobotArcherY6:
 
 
 def main():
-    robot_archer_y6 = RobotArcherY6()
+    robot_archer_y6 = None
     try:
+        robot_archer_y6 = RobotArcherY6()
         robot_archer_y6.run()
     except KeyboardInterrupt:
         pass
     finally:
-        robot_archer_y6.shutdown()
+        if robot_archer_y6 is not None:
+            robot_archer_y6.shutdown()
 
 
 if __name__ == '__main__':

@@ -51,14 +51,19 @@ class RobotHelloY6:
         self.__data_interface.logi(f"sens_ts: {robot_param['sens_ts']}")
 
         ### robot driver (Hello Y6 — read-only arm + joystick)
-        self.__robot = HexRobotHelloY6(HexRobotHelloY6Params(
-            host=robot_param["host"],
-            port=robot_param["port"],
-            ctrl_rate=rate_param["ros"],
-            state_buffer_size=robot_param["state_buffer_size"],
-            sens_ts=robot_param["sens_ts"],
-        ))
-        self.__robot.start()
+        try:
+            self.__robot = HexRobotHelloY6(HexRobotHelloY6Params(
+                host=robot_param["host"],
+                port=robot_param["port"],
+                ctrl_rate=rate_param["ros"],
+                state_buffer_size=robot_param["state_buffer_size"],
+                sens_ts=robot_param["sens_ts"],
+            ))
+            self.__robot.start()
+        except Exception as exc:
+            self.__data_interface.loge(str(exc))
+            self.__data_interface.shutdown()
+            raise KeyboardInterrupt
 
         self.__data_interface.set_joint_names(self.__robot.get_dofs())
 
@@ -149,13 +154,15 @@ class RobotHelloY6:
 
 
 def main():
-    robot_hello_y6 = RobotHelloY6()
+    robot_hello_y6 = None
     try:
+        robot_hello_y6 = RobotHelloY6()
         robot_hello_y6.run()
     except KeyboardInterrupt:
         pass
     finally:
-        robot_hello_y6.shutdown()
+        if robot_hello_y6 is not None:
+            robot_hello_y6.shutdown()
 
 
 if __name__ == '__main__':
